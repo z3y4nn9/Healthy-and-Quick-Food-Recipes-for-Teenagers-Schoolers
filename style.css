@@ -1,0 +1,75 @@
+
+:root {
+  --bg: #f7fbf6;
+  --card: #ffffff;
+  --text: #1f2d20;
+  --muted: #586958;
+  --accent: #2f7d4a;
+  --accent-light: #eaf6ee;
+  --border: #dceadf;
+  --note: #fff8e8;
+  --note-border: #ecdcae;
+  --blue-note: #edf7ff;
+  --blue-border: #cfe5f7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 700; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px; }
+.hero { background: linear-gradient(135deg, #e4f5e9, #ffffff); border-bottom: 1px solid var(--border); }
+.kicker { text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; }
+h2 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+h3 { font-size: 18px; margin: 18px 0 8px; }
+p { margin: 0 0 14px; }
+.nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.nav a { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.nav a.active { background: var(--accent); color: white; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 22px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.05); margin: 22px 0; }
+ul, ol { padding-left: 22px; margin-top: 8px; }
+li { margin-bottom: 7px; }
+.recipe { padding: 0; overflow: hidden; }
+.recipe-head { background: var(--accent-light); padding: 22px; border-bottom: 1px solid var(--border); }
+.recipe-number { color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.meta span { background: white; border: 1px solid var(--border); padding: 8px 11px; border-radius: 999px; color: var(--muted); font-size: 14px; }
+.recipe-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.recipe-body > section { padding: 22px; }
+.photo { background: #f0f6f1; border: 2px dashed #abcbb3; border-radius: 15px; display: flex; align-items: center; justify-content: center; min-height: 160px; color: #5f7d64; text-align: center; font-weight: 700; margin-bottom: 18px; }
+.nutrition { background: var(--note); border: 1px solid var(--note-border); border-radius: 12px; padding: 14px; margin-top: 16px; }
+.benefits { background: var(--blue-note); border: 1px solid var(--blue-border); border-radius: 12px; padding: 14px; margin-top: 16px; }
+.tip { background: #f4f2ff; border: 1px solid #d9d2ff; border-radius: 12px; padding: 14px; margin-top: 16px; }
+.footer { margin-top: 40px; padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  h1 { font-size: 32px; }
+  .recipe-body { grid-template-columns: 1fr; }
+  .wrap { padding: 20px; }
+}
+
+
+.recipe-image { width: 100%; display: block; border-radius: 15px; margin-bottom: 18px; object-fit: cover; max-height: 340px; border: 1px solid var(--border); }
+
+
+html, body { min-height: 100%; }
+body { position: relative; overflow-x: hidden; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%3E%0A%3Cg%20fill%3D%27none%27%20stroke%3D%27%2523aacfb1%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%270.8%27%3E%0A%20%20%3Cpath%20d%3D%27M34%2034c7-10%2023-9%2028%202%206%2012-4%2029-18%2029-13%200-23-16-17-29%202-5%205-8%207-10z%27/%3E%0A%20%20%3Cpath%20d%3D%27M47%2026c4-7%2011-10%2018-10%27/%3E%0A%20%20%3Cpath%20d%3D%27M47%2035c4%204%207%2011%207%2018%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M135%2034c12%204%2022%2015%2024%2027-12-2-23-12-27-24%201-1%202-2%203-3z%27/%3E%0A%20%20%3Cpath%20d%3D%27M136%2036c-4%2012-1%2024%207%2032%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M187%2029c6%200%2011%205%2011%2011%200%209-10%2020-18%2028-8-8-18-19-18-28%200-6%205-11%2011-11%203%200%205%201%207%203%202-2%204-3%207-3z%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M42%20120c18%200%2031%2012%2031%2029H11c0-17%2013-29%2031-29z%27/%3E%0A%20%20%3Cpath%20d%3D%27M42%2095v22%27/%3E%0A%20%20%3Cpath%20d%3D%27M26%20105c5%206%2010%209%2016%209s11-3%2016-9%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M120%20102c10%200%2018%208%2018%2018%200%2016-18%2031-18%2031s-18-15-18-31c0-10%208-18%2018-18z%27/%3E%0A%20%20%3Cpath%20d%3D%27M120%20102c0-8%204-14%2012-18%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M178%2095c8%200%2014%206%2014%2014%200%209-8%2016-17%2016h-10V109c0-8%206-14%2013-14z%27/%3E%0A%20%20%3Cpath%20d%3D%27M165%20126l-8%2012%27/%3E%0A%20%20%3Cpath%20d%3D%27M171%20126l-8%2012%27/%3E%0A%20%20%3Cpath%20d%3D%27M177%20126l-8%2012%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M34%20186c0-9%207-16%2016-16h10v41H50c-9%200-16-7-16-16%200-5%202-9%206-12-4-3-6-7-6-13z%27/%3E%0A%20%20%3Cpath%20d%3D%27M61%20170h11c9%200%2016%207%2016%2016%200%206-3%2011-8%2014%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M112%20173c0-6%205-11%2011-11h8c12%200%2022%2010%2022%2022%200%2014-11%2025-25%2025h-16z%27/%3E%0A%20%20%3Cpath%20d%3D%27M112%20185h16%27/%3E%0A%20%20%3Cpath%20d%3D%27M112%20197h13%27/%3E%0A%0A%20%20%3Cpath%20d%3D%27M183%20164l10%2010c10%2010%2010%2027%200%2037s-27%2010-37%200l-10-10z%27/%3E%0A%20%20%3Cpath%20d%3D%27M183%20164c4-8%2010-14%2018-18%27/%3E%0A%3C/g%3E%0A%3C/svg%3E");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+header, main, footer { position: relative; z-index: 1; }
+.hero { backdrop-filter: saturate(1.02); }
+.card { background: rgba(255,255,255,0.94); }
